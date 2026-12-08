@@ -264,7 +264,7 @@ def main():
     umap_embeddings = umap_reducer.fit_transform(embeddings)
 
     print("  > HDBSCAN klaszterezés...")
-    clusterer = hdbscan.HDBSCAN(min_cluster_size=15, min_samples=5, prediction_data=True)
+    clusterer = hdbscan.HDBSCAN(min_cluster_size=35, min_samples=5, prediction_data=True)
     df['cluster_embed'] = clusterer.fit_predict(umap_embeddings)
 
     # megszámoljuk mennyi klaszter van kivéve a -1 et
